@@ -18,11 +18,11 @@
   };
   const T = {
     tr: { slogan: "Güzel zamanlar Lucky Cafe'de…", enjoy: "Afiyet olsun…", empty: "Aradığınız ürün bulunamadı.",
-          prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün", annTitle: "Duyurular", annGo: "Menüye geç", pin: "Sabit", close: "Kapat" },
+          prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün", annTitle: "Duyurular", annGo: "Menüye geç", pin: "Sabit", close: "Kapat", next: "Sonraki duyuru" },
     en: { slogan: "Good times at Lucky Cafe…", enjoy: "Enjoy your meal…", empty: "No items match your search.",
-          prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items", annTitle: "Announcements", annGo: "Go to menu", pin: "Pinned", close: "Close" },
+          prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items", annTitle: "Announcements", annGo: "Go to menu", pin: "Pinned", close: "Close", next: "Next announcement" },
     ar: { slogan: "أوقات جميلة في لاكي كافيه…", enjoy: "بالهناء والشفاء…", empty: "لم يتم العثور على المنتج.",
-          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق" }
+          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق", next: "الإعلان التالي" }
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -108,8 +108,8 @@
   const now = Date.now();
   const anns = () => (window.ANNOUNCEMENTS || []).filter(n => !n.hidden && (showSamples || !n.sample) && !(n.until && now >= Date.parse(n.until)));
   const pick = (o, fb) => (o && (o[lang] || o.tr)) || fb || "";
-  function renderAnn() {
-    $("ann-list").innerHTML = anns().map((n, i) => {
+  let annIdx = 0;
+  function card(n, i) {
       const pts = pick(n.points, []);
       const prog = n.program || [], menu = n.menu || [];
       return `<article class="note-card${i === 0 ? " pin" : ""}${n.theme ? " " + esc(n.theme) : ""}">
@@ -123,21 +123,42 @@
         ${pts.length ? `<ul>${pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
         ${n.button ? `<a class="wa" href="${esc(n.button.href)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/.test(n.button.href) ? WA : ""}${esc(pick(n.button.label))}${n.button.detail ? ` <small>${esc(n.button.detail)}</small>` : ""}</a>` : ""}
       </article>`;
-    }).join("");
-    $("ann-x").setAttribute("aria-label", T[lang].close);
+  }
+  function renderAnn() {
+    const list = anns();
+    if (annIdx >= list.length) annIdx = 0;
+    $("ann-list").innerHTML = list.length ? card(list[annIdx], annIdx) : "";
+    $("ann-dots").innerHTML = list.length > 1 ? list.map((_, i) => `<i class="${i === annIdx ? "on" : ""}"></i>`).join("") : "";
+    const last = annIdx >= list.length - 1;
+    $("ann-go").textContent = last ? T[lang].annGo : `${T[lang].next} (${annIdx + 2}/${list.length})`;
+    $("ann-x").setAttribute("aria-label", last ? T[lang].close : T[lang].next);
     $("ann-open").setAttribute("aria-label", T[lang].annTitle);
     $("ann-open").hidden = !anns().length;
   }
-  function openAnn() { if (!anns().length) return; $("ann").hidden = false; document.body.classList.add("lock");
-    $("ann").querySelectorAll("video").forEach(v => { const p = v.play(); if (p) p.catch(() => {}); }); $("ann-x").focus(); }
+  function playVids() { $("ann").querySelectorAll("video").forEach(v => { const p = v.play(); if (p) p.catch(() => {}); }); }
+  function openAnn() {
+    if (!anns().length) return;
+    annIdx = 0; renderAnn();
+    $("ann").hidden = false; document.body.classList.add("lock");
+    playVids(); $("ann-x").focus();
+  }
+  // Çarpı / alt düğme: sıradaki duyuru ayrı pencerede açılır, sonuncudan sonra menü
+  function nextAnn() {
+    if (annIdx >= anns().length - 1) return closeAnn();
+    $("ann").querySelectorAll("video").forEach(v => v.pause());
+    annIdx++; renderAnn();
+    const box = $("ann").querySelector(".ann-box");
+    box.style.animation = "none"; void box.offsetWidth; box.style.animation = ""; box.scrollTop = 0;
+    playVids();
+  }
   function closeAnn() {
     $("ann").hidden = true; document.body.classList.remove("lock");
     $("ann").querySelectorAll("video").forEach(v => v.pause());
     try { sessionStorage.setItem("lc-ann", "1"); } catch (e) {}
   }
-  $("ann-x").addEventListener("click", closeAnn);
-  $("ann-go").addEventListener("click", closeAnn);
-  $("ann").addEventListener("click", e => { if (e.target === $("ann")) closeAnn(); });
+  $("ann-x").addEventListener("click", nextAnn);
+  $("ann-go").addEventListener("click", nextAnn);
+  $("ann").addEventListener("click", e => { if (e.target === $("ann")) nextAnn(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && !$("ann").hidden) closeAnn(); });
   $("ann-open").addEventListener("click", openAnn);
 
