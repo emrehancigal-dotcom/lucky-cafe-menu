@@ -11,6 +11,7 @@
   - "until": duyurunun otomatik kalkacağı an (Türkiye saati, +03:00).
     Bu saatten sonra duyuru kendiliğinden görünmez olur.
   - "program" ve "menu" isteğe bağlıdır (etkinlik akışı ve etkinlik menüsü).
+  - "video" isteğe bağlıdır: media/ klasöründeki dikey video ve kapak görseli.
 */
 window.ANNOUNCEMENTS = [
   {
@@ -76,12 +77,20 @@ window.ANNOUNCEMENTS = [
     }
   },
   {
-    id: "duyuru-3", icon: "clock", sample: true,
-    title: { tr: "Örnek duyuru: Çalışma saatleri", en: "Sample: Opening hours", ar: "مثال: ساعات العمل" },
+    id: "canli-muzik", icon: "music", theme: "live",
+    date: { tr: "Her Cuma & Cumartesi · 20.00", en: "Every Friday & Saturday · 8 pm", ar: "كل جمعة وسبت · 20:00" },
+    title: { tr: "Canlı Müzik", en: "Live Music", ar: "موسيقى حية" },
+    video: { src: "media/canli-muzik.mp4", poster: "media/canli-muzik.jpg" },
+    performer: { name: "Emrehan Çığal", instagram: "emrehancigal" },
     text: {
-      tr: "Bu alana üçüncü duyurunuz gelecek.",
-      en: "Your third announcement goes here.",
-      ar: "سيظهر إعلانك الثالث هنا."
+      tr: "Rezervasyon bilgilerini WhatsApp hattımızdan alabilirsiniz.",
+      en: "For reservation details, contact us on WhatsApp.",
+      ar: "يمكنكم الحصول على معلومات الحجز عبر خط واتساب."
+    },
+    button: {
+      href: "https://wa.me/905558821005?text=Merhaba%2C%20canl%C4%B1%20m%C3%BCzik%20gecesi%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum.",
+      label: { tr: "WhatsApp'tan rezervasyon yap", en: "Book on WhatsApp", ar: "احجز عبر واتساب" },
+      detail: "0555 882 10 05"
     }
   }
 ];

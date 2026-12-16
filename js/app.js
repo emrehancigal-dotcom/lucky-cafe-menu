@@ -12,6 +12,7 @@
     bike: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-6h3l1 6M9 11h4M14 6h3"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+    music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     smoke: '<path d="M10 21h4M12 21v-6M9 15h6l-1-4h-4z"/><path d="M12 11V8M11 3c-1.5 1.5 1.5 2.5 0 4M14 4c-1 1 1 2 0 3"/>'
   };
@@ -113,6 +114,8 @@
       const prog = n.program || [], menu = n.menu || [];
       return `<article class="note-card${i === 0 ? " pin" : ""}${n.theme ? " " + esc(n.theme) : ""}">
         <header>${icon(n, "ico")}<div>${i === 0 ? `<span class="pin-tag">${T[lang].pin}</span>` : ""}${n.date ? `<span class="date-tag">${esc(pick(n.date))}</span>` : ""}<h3>${esc(pick(n.title))}</h3></div></header>
+        ${n.video ? `<video class="ann-video" src="${esc(n.video.src)}" poster="${esc(n.video.poster || "")}" muted autoplay loop playsinline controls preload="metadata"></video>` : ""}
+        ${n.performer ? `<div class="perf"><b>${esc(n.performer.name)}</b>${n.performer.instagram ? `<a href="https://www.instagram.com/${esc(n.performer.instagram)}/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@${esc(n.performer.instagram)}</a>` : ""}</div>` : ""}
         ${n.text ? `<p>${esc(pick(n.text))}</p>` : ""}
         ${prog.length ? `<ol class="prog">${prog.map(p => `<li><time>${esc(p.time)}</time><span>${esc(pick(p.label))}</span></li>`).join("")}</ol>` : ""}
         ${menu.length ? `<details class="ev-menu"><summary>${esc(pick(n.menuTitle, "Menü"))}</summary>${menu.map(g => `<h4>${esc(pick(g.title))}</h4><p>${pick(g.items, []).map(esc).join(" · ")}</p>`).join("")}</details>` : ""}
@@ -125,9 +128,11 @@
     $("ann-open").setAttribute("aria-label", T[lang].annTitle);
     $("ann-open").hidden = !anns().length;
   }
-  function openAnn() { if (!anns().length) return; $("ann").hidden = false; document.body.classList.add("lock"); $("ann-x").focus(); }
+  function openAnn() { if (!anns().length) return; $("ann").hidden = false; document.body.classList.add("lock");
+    $("ann").querySelectorAll("video").forEach(v => { const p = v.play(); if (p) p.catch(() => {}); }); $("ann-x").focus(); }
   function closeAnn() {
     $("ann").hidden = true; document.body.classList.remove("lock");
+    $("ann").querySelectorAll("video").forEach(v => v.pause());
     try { sessionStorage.setItem("lc-ann", "1"); } catch (e) {}
   }
   $("ann-x").addEventListener("click", closeAnn);
