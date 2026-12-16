@@ -80,7 +80,7 @@ window.ANNOUNCEMENTS = [
     id: "canli-muzik", icon: "music", theme: "live",
     date: { tr: "Her Cuma & Cumartesi · 20.00", en: "Every Friday & Saturday · 8 pm", ar: "كل جمعة وسبت · 20:00" },
     title: { tr: "Canlı Müzik", en: "Live Music", ar: "موسيقى حية" },
-    video: { src: "media/canli-muzik.mp4", poster: "media/canli-muzik.jpg" },
+    video: { src: "media/canli-muzik.mp4?v=2", poster: "media/canli-muzik.jpg?v=2" },
     performer: { name: "Emrehan Çığal", instagram: "emrehancigal" },
     text: {
       tr: "Rezervasyon bilgilerini WhatsApp hattımızdan alabilirsiniz.",
