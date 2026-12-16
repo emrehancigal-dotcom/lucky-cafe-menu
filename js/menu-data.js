@@ -102,7 +102,12 @@ window.MENU = {
     {
       id: "nargile", tr: "Nargile", en: "Hookah", ar: "الأرجيلة", icon: "smoke",
       items: [
-        { tr: "Nargile Çeşitleri", en: "Hookah Selection", ar: "أنواع الأرجيلة", price: 450, note: { tr: "Meyve aromalı", en: "Fruit flavours", ar: "بنكهات الفواكه" } }
+        { tr: "Bahreyn Nargile", en: "Bahreyn Hookah", ar: "أرجيلة بحرين", price: 450,
+          note: { tr: "Türk yapımı klasik lezzet: çift elma, cappuccino ve nane", en: "A Turkish classic: double apple, cappuccino and mint", ar: "نكهة تركية كلاسيكية: تفاحتين، كابتشينو ونعناع" } },
+        { tr: "Al Fakher Nargile", en: "Al Fakher Hookah", ar: "أرجيلة الفاخر", price: 450,
+          note: { tr: "Efsane çift elma, nane, üzüm-nane ve karpuz", en: "The legendary double apple, mint, grape mint and watermelon", ar: "التفاحتين الشهيرة، نعناع، عنب بالنعناع وبطيخ" } },
+        { tr: "Adalya Nargile", en: "Adalya Hookah", ar: "أرجيلة أداليا", price: 450,
+          note: { tr: "Meyveli karışımlar: Love 66 (karpuz, kavun, çarkıfelek, nane), Lady Killer (mango, kavun, çilek, nane)", en: "Fruity blends: Love 66 (watermelon, melon, passion fruit, mint), Lady Killer (mango, melon, strawberry, mint)", ar: "خلطات فواكه: لوف 66 (بطيخ، شمام، فاكهة العاطفة، نعناع)، ليدي كيلر (مانجو، شمام، فراولة، نعناع)" } }
       ]
     }
   ]
