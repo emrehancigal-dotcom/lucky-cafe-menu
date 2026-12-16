@@ -48,8 +48,8 @@
     const sub = c[subLang()] !== c[lang] ? `<p class="sub" lang="${subLang()}">${esc(c[subLang()])}</p>` : "";
     return `<section class="cat"><h2>${icon(c, "ico")}${esc(c[lang] || c.tr)}</h2>${sub}
       <ul class="items">${items.map(it => `<li class="item">
-        <span class="n">${hl(it[lang] || it.tr, q)}${it.note ? `<span class="note">${esc(it.note[lang] || it.note.tr)}</span>` : ""}</span>
-        <span class="dots"></span><span class="p">${price(it.price)}</span></li>`).join("")}</ul></section>`;
+        <div class="row"><span class="n">${hl(it[lang] || it.tr, q)}</span><span class="dots"></span><span class="p">${price(it.price)}</span></div>
+        ${it.note ? `<span class="note">${esc(it.note[lang] || it.note.tr)}</span>` : ""}${it.desc ? `<span class="desc">${esc(it.desc[lang] || it.desc.tr)}</span>` : ""}</li>`).join("")}</ul></section>`;
   };
 
   // Ana sayfa: kategori kartları ya da arama sonuçları
@@ -61,7 +61,7 @@
         <small>${visible(c).length} ${T[lang].count}</small></button>`).join("");
     let shown = 0;
     $("results").innerHTML = !q ? "" : M.categories.map(c => {
-      const items = visible(c).filter(it => fold([it.tr, it.en, it.ar, c.tr, c.en, c.ar].join(" ")).includes(q));
+      const items = visible(c).filter(it => fold([it.tr, it.en, it.ar, c.tr, c.en, c.ar, it.desc && it.desc[lang]].join(" ")).includes(q));
       shown += items.length;
       return items.length ? section(c, items, q) : "";
     }).join("");

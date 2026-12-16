@@ -73,10 +73,12 @@ button,input{font:inherit;color:inherit}
 .cat h2{display:flex;align-items:center;gap:12px;margin:0 0 6px;font:700 clamp(24px,7vw,30px)/1.15 "Playfair Display",Georgia,serif;color:var(--gold)}
 .cat .sub{margin:0 0 10px;margin-inline-start:52px;color:var(--mute);font-size:14px}
 .items{list-style:none;margin:0;padding:6px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.item{display:flex;align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.item{padding:13px 0;border-bottom:1px dashed var(--line)}
+.item .row{display:flex;align-items:baseline;gap:8px}
 .item:last-child{border-bottom:0}
 .item .n{font-size:17px;font-weight:500}
-.item .note{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.item .note{display:block;color:var(--gold);font-size:13px;font-weight:500}
+.item .desc{display:block;max-width:92%;color:var(--mute);font-size:13.5px;font-weight:400;line-height:1.45;margin-top:2px}
 .item .dots{flex:1;border-bottom:2px dotted rgba(233,185,73,.35);transform:translateY(-5px);min-width:16px}
 .item .p{flex:none;color:var(--gold);font-weight:600;font-size:17px;white-space:nowrap}
 mark{background:rgba(233,185,73,.3);color:inherit;border-radius:3px}
