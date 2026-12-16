@@ -13,9 +13,11 @@
   };
   const T = {
     tr: { slogan: "Güzel zamanlar Lucky Cafe'de…", enjoy: "Afiyet olsun…", empty: "Aradığınız ürün bulunamadı.",
-          prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", btn: "EN", back: "Kategoriler", count: "ürün" },
+          prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün" },
     en: { slogan: "Good times at Lucky Cafe…", enjoy: "Enjoy your meal…", empty: "No items match your search.",
-          prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", btn: "TR", back: "Categories", count: "items" }
+          prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items" },
+    ar: { slogan: "أوقات جميلة في لاكي كافيه…", enjoy: "بالهناء والشفاء…", empty: "لم يتم العثور على المنتج.",
+          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات" }
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -25,9 +27,10 @@
   const visible = c => c.items.filter(it => !it.hidden);
 
   let lang = "tr", fromHome = false;
-  try { if (localStorage.getItem("lc-lang") === "en") lang = "en"; } catch (e) {}
-  if (/[?&]en\b/.test(location.search)) lang = "en";
-  const other = l => (l === "tr" ? "en" : "tr");
+  try { const s = localStorage.getItem("lc-lang"); if (T[s]) lang = s; } catch (e) {}
+  const qs = (location.search.match(/[?&](tr|en|ar)\b/) || [])[1];
+  if (qs) lang = qs;
+  const subLang = () => (lang === "tr" ? "en" : "tr");
 
   const hl = (text, q) => {
     if (!q) return esc(text);
@@ -37,8 +40,8 @@
   };
 
   const section = (c, items, q) => {
-    const sub = c[other(lang)] !== c[lang] ? `<p class="sub">${esc(c[other(lang)])}</p>` : "";
-    return `<section class="cat"><h2>${icon(c, "ico")}${esc(c[lang])}</h2>${sub}
+    const sub = c[subLang()] !== c[lang] ? `<p class="sub" lang="${subLang()}">${esc(c[subLang()])}</p>` : "";
+    return `<section class="cat"><h2>${icon(c, "ico")}${esc(c[lang] || c.tr)}</h2>${sub}
       <ul class="items">${items.map(it => `<li class="item">
         <span class="n">${hl(it[lang] || it.tr, q)}${it.note ? `<span class="note">${esc(it.note[lang] || it.note.tr)}</span>` : ""}</span>
         <span class="dots"></span><span class="p">${price(it.price)}</span></li>`).join("")}</ul></section>`;
@@ -49,11 +52,11 @@
     const q = fold($("q").value.trim());
     $("grid").hidden = !!q;
     $("grid").innerHTML = M.categories.filter(c => visible(c).length).map(c =>
-      `<button class="tile" type="button" data-id="${esc(c.id)}">${icon(c, "ico")}<b>${esc(c[lang])}</b>
+      `<button class="tile" type="button" data-id="${esc(c.id)}">${icon(c, "ico")}<b>${esc(c[lang] || c.tr)}</b>
         <small>${visible(c).length} ${T[lang].count}</small></button>`).join("");
     let shown = 0;
     $("results").innerHTML = !q ? "" : M.categories.map(c => {
-      const items = visible(c).filter(it => fold(it.tr + " " + it.en + " " + c.tr + " " + c.en).includes(q));
+      const items = visible(c).filter(it => fold([it.tr, it.en, it.ar, c.tr, c.en, c.ar].join(" ")).includes(q));
       shown += items.length;
       return items.length ? section(c, items, q) : "";
     }).join("");
@@ -66,9 +69,9 @@
     if (!c) return false;
     $("cat").innerHTML = section(c, visible(c), "");
     $("chips").innerHTML = M.categories.filter(x => visible(x).length)
-      .map(x => `<a href="#${esc(x.id)}" class="${x.id === id ? "on" : ""}">${esc(x[lang])}</a>`).join("");
+      .map(x => `<a href="#${esc(x.id)}" class="${x.id === id ? "on" : ""}">${esc(x[lang] || x.tr)}</a>`).join("");
     const on = $("chips").querySelector(".on");
-    if (on) $("chips").scrollLeft = on.offsetLeft - $("chips").clientWidth / 2 + on.clientWidth / 2;
+    if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
     return true;
   }
 
@@ -83,17 +86,20 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
     document.querySelectorAll("[data-i18n]").forEach(el => (el.textContent = T[lang][el.dataset.i18n]));
     $("q").placeholder = T[lang].search;
     $("q").setAttribute("aria-label", T[lang].search);
-    $("lang").textContent = T[lang].btn;
     const y = window.scrollY;
     route();
     window.scrollTo(0, y);
   }
 
-  $("lang").addEventListener("click", () => {
-    lang = other(lang);
+  $("langs").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b || b.dataset.l === lang) return;
+    lang = b.dataset.l;
     try { localStorage.setItem("lc-lang", lang); } catch (e) {}
     applyLang();
   });

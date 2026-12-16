@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucky Cafe Menü</title>
-<meta name="claude:search" content="Lucky Cafe'nin QR menüsü: kahve, kahvaltı, burger, pizza, makarna ve nargile fiyatlarını gösteren mobil uyumlu dijital menü. Önce kategoriler listelenir, birine dokununca o kategorinin ürünleri ayrı sayfada açılır; ürün aranabilir, Türkçe ve İngilizce arasında geçilir. Siyah zemin, altın tonları ve arkada saydam yonca logosu.">
+<meta name="claude:search" content="Lucky Cafe'nin QR menüsü: kahve, kahvaltı, burger, pizza, makarna ve nargile fiyatlarını gösteren mobil uyumlu dijital menü. Önce kategoriler listelenir, birine dokununca o kategorinin ürünleri ayrı sayfada açılır; ürün aranabilir, Türkçe, İngilizce ve Arapça arasında geçilir. Siyah zemin, altın tonları ve arkada saydam yonca logosu.">
 <meta name="description" content="Lucky Cafe dijital menü: Coffee · Food · Lounge">
 <meta name="theme-color" content="#0d0f0d">
 <link rel="icon" type="image/png" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Great+Vibes&family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Great+Vibes&family=Outfit:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="wm" aria-hidden="true"></div>
-<button id="lang" class="lang" type="button" aria-label="Dil / Language">EN</button>
+<div id="langs" class="langs" role="group" aria-label="Dil / Language / اللغة">
+  <button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar" lang="ar">عربي</button>
+</div>
 
 <!-- Ana sayfa: kategori listesi -->
 <div id="home">
