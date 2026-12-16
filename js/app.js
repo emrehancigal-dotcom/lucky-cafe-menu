@@ -9,15 +9,18 @@
     toast: '<path d="M6 20V11a4 4 0 0 1 0-6h12a4 4 0 0 1 0 6v9z"/>',
     pasta: '<path d="M3 13h18a9 9 0 0 1-18 0z"/><path d="M8 13c0-4 2-7 2-9M12 13c0-4 1-6 3-9"/>',
     pizza: '<path d="M12 21 3 6a15 15 0 0 1 18 0z"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="13" r="1.2"/>',
+    bike: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-6h3l1 6M9 11h4M14 6h3"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     smoke: '<path d="M10 21h4M12 21v-6M9 15h6l-1-4h-4z"/><path d="M12 11V8M11 3c-1.5 1.5 1.5 2.5 0 4M14 4c-1 1 1 2 0 3"/>'
   };
   const T = {
     tr: { slogan: "Güzel zamanlar Lucky Cafe'de…", enjoy: "Afiyet olsun…", empty: "Aradığınız ürün bulunamadı.",
-          prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün" },
+          prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün", annTitle: "Duyurular", annGo: "Menüye geç", pin: "Sabit", close: "Kapat" },
     en: { slogan: "Good times at Lucky Cafe…", enjoy: "Enjoy your meal…", empty: "No items match your search.",
-          prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items" },
+          prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items", annTitle: "Announcements", annGo: "Go to menu", pin: "Pinned", close: "Close" },
     ar: { slogan: "أوقات جميلة في لاكي كافيه…", enjoy: "بالهناء والشفاء…", empty: "لم يتم العثور على المنتج.",
-          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات" }
+          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق" }
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -91,10 +94,41 @@
     document.querySelectorAll("[data-i18n]").forEach(el => (el.textContent = T[lang][el.dataset.i18n]));
     $("q").placeholder = T[lang].search;
     $("q").setAttribute("aria-label", T[lang].search);
+    renderAnn();
     const y = window.scrollY;
     route();
     window.scrollTo(0, y);
   }
+
+  // Duyurular
+  const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>';
+  const showSamples = !/github\.io$/.test(location.hostname);
+  const anns = () => (window.ANNOUNCEMENTS || []).filter(n => !n.hidden && (showSamples || !n.sample));
+  const pick = (o, fb) => (o && (o[lang] || o.tr)) || fb || "";
+  function renderAnn() {
+    $("ann-list").innerHTML = anns().map((n, i) => {
+      const pts = pick(n.points, []);
+      return `<article class="note-card${i === 0 ? " pin" : ""}">
+        <header>${icon(n, "ico")}<div>${i === 0 ? `<span class="pin-tag">${T[lang].pin}</span>` : ""}<h3>${esc(pick(n.title))}</h3></div></header>
+        ${n.text ? `<p>${esc(pick(n.text))}</p>` : ""}
+        ${pts.length ? `<ul>${pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+        ${n.button ? `<a class="wa" href="${esc(n.button.href)}" target="_blank" rel="noopener">${/wa\.me|whatsapp/.test(n.button.href) ? WA : ""}${esc(pick(n.button.label))}${n.button.detail ? ` <small>${esc(n.button.detail)}</small>` : ""}</a>` : ""}
+      </article>`;
+    }).join("");
+    $("ann-x").setAttribute("aria-label", T[lang].close);
+    $("ann-open").setAttribute("aria-label", T[lang].annTitle);
+    $("ann-open").hidden = !anns().length;
+  }
+  function openAnn() { if (!anns().length) return; $("ann").hidden = false; document.body.classList.add("lock"); $("ann-x").focus(); }
+  function closeAnn() {
+    $("ann").hidden = true; document.body.classList.remove("lock");
+    try { sessionStorage.setItem("lc-ann", "1"); } catch (e) {}
+  }
+  $("ann-x").addEventListener("click", closeAnn);
+  $("ann-go").addEventListener("click", closeAnn);
+  $("ann").addEventListener("click", e => { if (e.target === $("ann")) closeAnn(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !$("ann").hidden) closeAnn(); });
+  $("ann-open").addEventListener("click", openAnn);
 
   $("langs").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -116,4 +150,7 @@
   addEventListener("hashchange", route);
 
   applyLang();
+  let seen = false;
+  try { seen = sessionStorage.getItem("lc-ann") === "1"; } catch (e) {}
+  if (!seen) openAnn();
 }
