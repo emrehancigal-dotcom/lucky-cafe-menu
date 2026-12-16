@@ -130,3 +130,26 @@ mark{background:rgba(233,185,73,.3);color:inherit;border-radius:3px}
 .ann-open svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 body.lock{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.ann-box{animation:pop .3s ease-out}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}}
+
+/* Etkinlik (yılbaşı) duyurusu */
+.note-card.festive{border-color:#b3262e;background:
+  radial-gradient(120% 60% at 100% 0%,rgba(179,38,46,.35),transparent 60%),
+  radial-gradient(80% 60% at 0% 100%,rgba(233,185,73,.14),transparent 70%),#1a1213}
+.festive .ico{background:#c8323a;stroke:#fff3d6}
+.festive h3{font:700 21px/1.25 "Playfair Display",Georgia,serif;color:var(--gold)}
+[dir=rtl] .festive h3{font-family:"Noto Kufi Arabic",serif}
+.date-tag{display:inline-block;margin:0 6px 4px 0;padding:1px 9px;border-radius:10px;background:#c8323a;color:#fff3d6;font-size:12px;font-weight:600}
+.prog{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
+.prog li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(233,185,73,.25)}
+.prog li:last-child{border-bottom:0}
+.prog time{flex:none;min-width:48px;color:var(--gold);font-weight:600;direction:ltr;unicode-bidi:isolate}
+.prog span{color:#f1e8d6;font-size:15px}
+.ev-menu{margin-top:10px;border:1px solid rgba(233,185,73,.3);border-radius:12px;padding:0 12px}
+.ev-menu summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gold);font-weight:600;list-style:none}
+.ev-menu summary::-webkit-details-marker{display:none}
+.ev-menu summary::after{content:"+";margin-inline-start:auto;font-size:20px}
+.ev-menu[open] summary::after{content:"−"}
+.ev-menu h4{margin:6px 0 0;font-size:13px;color:#e8a7a7;font-weight:600}
+.ev-menu p{margin:2px 0 8px;font-size:14px}
+.ev-menu p:last-child{margin-bottom:12px}
+.tagline{text-align:center;font-weight:600;color:var(--gold)!important}
