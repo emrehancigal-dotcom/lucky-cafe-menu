@@ -22,7 +22,9 @@
     en: { slogan: "Good times at Lucky Cafe…", enjoy: "Enjoy your meal…", empty: "No items match your search.",
           prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items", annTitle: "Announcements", annGo: "Go to menu", pin: "Pinned", close: "Close", next: "Next announcement" },
     ar: { slogan: "أوقات جميلة في لاكي كافيه…", enjoy: "بالهناء والشفاء…", empty: "لم يتم العثور على المنتج.",
-          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق", next: "الإعلان التالي" }
+          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق", next: "الإعلان التالي" },
+    fr: { slogan: "De bons moments au Lucky Cafe…", enjoy: "Bon appétit…", empty: "Aucun produit ne correspond à votre recherche.",
+          prices: "Tous les prix sont en livres turques (TL).", search: "Rechercher dans le menu…", back: "Catégories", count: "produits", annTitle: "Annonces", annGo: "Voir le menu", pin: "Épinglé", close: "Fermer", next: "Annonce suivante" }
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -33,7 +35,7 @@
 
   let lang = "tr", fromHome = false;
   try { const s = localStorage.getItem("lc-lang"); if (T[s]) lang = s; } catch (e) {}
-  const qs = (location.search.match(/[?&](tr|en|ar)\b/) || [])[1];
+  const qs = (location.search.match(/[?&](tr|en|ar|fr)\b/) || [])[1];
   if (qs) lang = qs;
   const subLang = () => (lang === "tr" ? "en" : "tr");
 
@@ -61,7 +63,7 @@
         <small>${visible(c).length} ${T[lang].count}</small></button>`).join("");
     let shown = 0;
     $("results").innerHTML = !q ? "" : M.categories.map(c => {
-      const items = visible(c).filter(it => fold([it.tr, it.en, it.ar, c.tr, c.en, c.ar, it.desc && it.desc[lang]].join(" ")).includes(q));
+      const items = visible(c).filter(it => fold([it.tr, it.en, it.ar, it.fr, c.tr, c.en, c.ar, c.fr, it.desc && it.desc[lang]].join(" ")).includes(q));
       shown += items.length;
       return items.length ? section(c, items, q) : "";
     }).join("");

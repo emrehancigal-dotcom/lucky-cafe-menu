@@ -17,7 +17,7 @@ button,input{font:inherit;color:inherit}
 
 .langs{position:fixed;top:12px;right:12px;z-index:30;display:flex;padding:3px;border-radius:24px;
   border:1px solid var(--gold2);background:rgba(13,15,13,.85)}
-.langs button{min-width:44px;height:38px;padding:0 10px;border:0;border-radius:19px;background:none;color:var(--gold);font-weight:600;font-size:14px;cursor:pointer}
+.langs button{min-width:40px;height:38px;padding:0 8px;border:0;border-radius:19px;background:none;color:var(--gold);font-weight:600;font-size:14px;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--gold);color:#1a1405}
 [dir=rtl] body,[lang=ar]{font-family:"Noto Kufi Arabic",Outfit,system-ui,sans-serif}
 [dir=rtl] .tile b,[dir=rtl] .cat h2{font-family:"Noto Kufi Arabic",Georgia,serif}
