@@ -18,13 +18,13 @@
   };
   const T = {
     tr: { slogan: "Güzel zamanlar Lucky Cafe'de…", enjoy: "Afiyet olsun…", empty: "Aradığınız ürün bulunamadı.",
-          prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün", annTitle: "Duyurular", annGo: "Menüye geç", pin: "Sabit", close: "Kapat", next: "Sonraki duyuru" },
+          hours: "Çalışma saatleri: 09:00 – 01:00", prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün", annTitle: "Duyurular", annGo: "Menüye geç", pin: "Sabit", close: "Kapat", next: "Sonraki duyuru" },
     en: { slogan: "Good times at Lucky Cafe…", enjoy: "Enjoy your meal…", empty: "No items match your search.",
-          prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items", annTitle: "Announcements", annGo: "Go to menu", pin: "Pinned", close: "Close", next: "Next announcement" },
+          hours: "Opening hours: 09:00 – 01:00", prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items", annTitle: "Announcements", annGo: "Go to menu", pin: "Pinned", close: "Close", next: "Next announcement" },
     ar: { slogan: "أوقات جميلة في لاكي كافيه…", enjoy: "بالهناء والشفاء…", empty: "لم يتم العثور على المنتج.",
-          prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق", next: "الإعلان التالي" },
+          hours: "ساعات العمل: 09:00 – 01:00", prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق", next: "الإعلان التالي" },
     fr: { slogan: "De bons moments au Lucky Cafe…", enjoy: "Bon appétit…", empty: "Aucun produit ne correspond à votre recherche.",
-          prices: "Tous les prix sont en livres turques (TL).", search: "Rechercher dans le menu…", back: "Catégories", count: "produits", annTitle: "Annonces", annGo: "Voir le menu", pin: "Épinglé", close: "Fermer", next: "Annonce suivante" }
+          hours: "Horaires : 09h00 – 01h00", prices: "Tous les prix sont en livres turques (TL).", search: "Rechercher dans le menu…", back: "Catégories", count: "produits", annTitle: "Annonces", annGo: "Voir le menu", pin: "Épinglé", close: "Fermer", next: "Annonce suivante" }
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

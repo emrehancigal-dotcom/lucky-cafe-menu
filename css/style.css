@@ -187,3 +187,5 @@ body.lock{overflow:hidden}
 .masa-durum:empty{display:none}
 .has-masa .foot{padding-bottom:170px}
 .has-masa .ann-open{bottom:150px}
+
+.foot .hours{margin:16px 0 0;font-weight:600;letter-spacing:.02em}
