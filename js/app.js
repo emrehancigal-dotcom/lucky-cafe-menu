@@ -18,14 +18,35 @@
     smoke: '<path d="M10 21h4M12 21v-6M9 15h6l-1-4h-4z"/><path d="M12 11V8M11 3c-1.5 1.5 1.5 2.5 0 4M14 4c-1 1 1 2 0 3"/>'
   };
   const T = {
-    tr: { slogan: "Güzel zamanlar Lucky Cafe'de…", enjoy: "Afiyet olsun…", empty: "Aradığınız ürün bulunamadı.",
+    tr: { al: "Alerjen", alNone: "bulunmuyor", alAsk: "personelimize sorun", alNote: "Alerjiniz varsa lütfen sipariş vermeden önce personelimize söyleyin. Alerjen bilgilerinin yazılı listesini personelimizden isteyebilirsiniz.",
+          slogan: "Güzel zamanlar Lucky Cafe'de…", enjoy: "Afiyet olsun…", empty: "Aradığınız ürün bulunamadı.",
           hours: "Çalışma saatleri: 09:00 – 01:00", prices: "Fiyatlar Türk Lirası (TL) cinsindendir.", search: "Menüde ara…", back: "Kategoriler", count: "ürün", annTitle: "Duyurular", annGo: "Menüye geç", pin: "Sabit", close: "Kapat", next: "Sonraki duyuru" },
-    en: { slogan: "Good times at Lucky Cafe…", enjoy: "Enjoy your meal…", empty: "No items match your search.",
+    en: { al: "Allergens", alNone: "none", alAsk: "please ask our staff", alNote: "If you have an allergy, please tell our staff before ordering. A written list of allergens is available from our staff on request.",
+          slogan: "Good times at Lucky Cafe…", enjoy: "Enjoy your meal…", empty: "No items match your search.",
           hours: "Opening hours: 09:00 – 01:00", prices: "All prices are in Turkish Lira (TL).", search: "Search the menu…", back: "Categories", count: "items", annTitle: "Announcements", annGo: "Go to menu", pin: "Pinned", close: "Close", next: "Next announcement" },
-    ar: { slogan: "أوقات جميلة في لاكي كافيه…", enjoy: "بالهناء والشفاء…", empty: "لم يتم العثور على المنتج.",
+    ar: { al: "مسببات الحساسية", alNone: "لا يوجد", alAsk: "يرجى سؤال الموظفين", alNote: "إذا كانت لديك حساسية، يرجى إبلاغ موظفينا قبل الطلب. يمكنك طلب قائمة مكتوبة بمسببات الحساسية من موظفينا.",
+          slogan: "أوقات جميلة في لاكي كافيه…", enjoy: "بالهناء والشفاء…", empty: "لم يتم العثور على المنتج.",
           hours: "ساعات العمل: 09:00 – 01:00", prices: "جميع الأسعار بالليرة التركية (TL).", search: "ابحث في القائمة…", back: "الأقسام", count: "منتجات", annTitle: "الإعلانات", annGo: "انتقل إلى القائمة", pin: "مثبّت", close: "إغلاق", next: "الإعلان التالي" },
-    fr: { slogan: "De bons moments au Lucky Cafe…", enjoy: "Bon appétit…", empty: "Aucun produit ne correspond à votre recherche.",
+    fr: { al: "Allergènes", alNone: "aucun", alAsk: "demandez à notre personnel", alNote: "Si vous avez une allergie, prévenez notre personnel avant de commander. La liste écrite des allergènes est disponible sur demande.",
+          slogan: "De bons moments au Lucky Cafe…", enjoy: "Bon appétit…", empty: "Aucun produit ne correspond à votre recherche.",
           hours: "Horaires : 09h00 – 01h00", prices: "Tous les prix sont en livres turques (TL).", search: "Rechercher dans le menu…", back: "Catégories", count: "produits", annTitle: "Annonces", annGo: "Voir le menu", pin: "Épinglé", close: "Fermer", next: "Annonce suivante" }
+  };
+  // Türk Gıda Kodeksi Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği'ndeki 14 alerjen
+  const ALLERGENS = {
+    gluten: { tr: "Gluten", en: "Gluten", fr: "Gluten", ar: "الغلوتين" },
+    kabuklu: { tr: "Kabuklu deniz ürünleri", en: "Crustaceans", fr: "Crustacés", ar: "القشريات" },
+    yumurta: { tr: "Yumurta", en: "Egg", fr: "Œuf", ar: "البيض" },
+    balik: { tr: "Balık", en: "Fish", fr: "Poisson", ar: "السمك" },
+    yerfistigi: { tr: "Yer fıstığı", en: "Peanuts", fr: "Arachide", ar: "الفول السوداني" },
+    soya: { tr: "Soya", en: "Soy", fr: "Soja", ar: "الصويا" },
+    sut: { tr: "Süt (laktoz dahil)", en: "Milk (incl. lactose)", fr: "Lait (y compris lactose)", ar: "الحليب (بما في ذلك اللاكتوز)" },
+    kuruyemis: { tr: "Sert kabuklu yemişler", en: "Tree nuts", fr: "Fruits à coque", ar: "المكسرات" },
+    kereviz: { tr: "Kereviz", en: "Celery", fr: "Céleri", ar: "الكرفس" },
+    hardal: { tr: "Hardal", en: "Mustard", fr: "Moutarde", ar: "الخردل" },
+    susam: { tr: "Susam", en: "Sesame", fr: "Sésame", ar: "السمسم" },
+    sulfit: { tr: "Kükürt dioksit ve sülfitler", en: "Sulphur dioxide and sulphites", fr: "Anhydride sulfureux et sulfites", ar: "ثاني أكسيد الكبريت والكبريتيت" },
+    acibakla: { tr: "Acı bakla", en: "Lupin", fr: "Lupin", ar: "الترمس" },
+    yumusakca: { tr: "Yumuşakçalar", en: "Molluscs", fr: "Mollusques", ar: "الرخويات" }
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -47,12 +68,21 @@
     return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
   };
 
+  // Alerjen satırı. Eksik ya da tanınmayan bilgi "yok" gibi görünmesin diye "personelimize sorun" yazılır.
+  const allergens = (c, it) => {
+    if (c.food === false) return "";
+    const t = T[lang], known = Array.isArray(it.al) && it.al.every(k => Object.hasOwn(ALLERGENS, k));
+    const text = !known ? t.alAsk : it.al.length ? it.al.map(k => ALLERGENS[k][lang]).join(lang === "ar" ? "، " : ", ") : t.alNone;
+    return `<span class="al${known && it.al.length ? " has" : ""}">${esc(t.al)}: <b>${esc(text)}</b></span>`;
+  };
+
   const section = (c, items, q) => {
     const sub = c[subLang()] !== c[lang] ? `<p class="sub" lang="${subLang()}">${esc(c[subLang()])}</p>` : "";
     return `<section class="cat"><h2>${icon(c, "ico")}${esc(c[lang] || c.tr)}</h2>${sub}
       <ul class="items">${items.map(it => `<li class="item">
         <div class="row"><span class="n">${hl(it[lang] || it.tr, q)}</span><span class="dots"></span><span class="p">${price(it.price)}</span></div>
-        ${it.note ? `<span class="note">${esc(it.note[lang] || it.note.tr)}</span>` : ""}${it.desc ? `<span class="desc">${esc(it.desc[lang] || it.desc.tr)}</span>` : ""}</li>`).join("")}</ul></section>`;
+        ${it.note ? `<span class="note">${esc(it.note[lang] || it.note.tr)}</span>` : ""}${it.desc ? `<span class="desc">${esc(it.desc[lang] || it.desc.tr)}</span>` : ""}${allergens(c, it)}</li>`).join("")}</ul>
+      ${c.food === false ? "" : `<p class="al-note">${esc(T[lang].alNote)}</p>`}</section>`;
   };
 
   // Ana sayfa: kategori kartları ya da arama sonuçları
