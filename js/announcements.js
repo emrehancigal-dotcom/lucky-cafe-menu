@@ -51,6 +51,7 @@ window.ANNOUNCEMENTS = [
     program: [
       { time: "20.00", label: { tr: "Kapı açılışı", en: "Doors open", fr: "Ouverture des portes", ar: "فتح الأبواب" } },
       { time: "21.00", label: { tr: "Organizasyon başlangıcı", en: "Party begins", fr: "Début de la soirée", ar: "بداية الحفل" } },
+      { time: "♪", label: { tr: "Canlı müzik", en: "Live music", fr: "Musique live", ar: "موسيقى حية" } },
       { time: "23.00", label: { tr: "Sürpriz yılbaşı çekilişi", en: "Surprise New Year raffle", fr: "Tombola surprise du Nouvel An", ar: "سحب مفاجئ لرأس السنة" } }
     ],
     menuTitle: { tr: "Yılbaşı menümüz", en: "Our New Year's menu", fr: "Notre menu du Nouvel An", ar: "قائمة رأس السنة" },
