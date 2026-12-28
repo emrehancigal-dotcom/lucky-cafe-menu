@@ -2,6 +2,7 @@
   const M = window.MENU;
   const ICONS = {
     cup: '<path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/>',
+    glass: '<path d="M6 8h12l-1.5 13h-9z"/><path d="M7 13h10M12 8l2-6h3"/>',
     egg: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
     leaf: '<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19 14 10"/>',
     plate: '<path d="M4 16a8 8 0 0 1 16 0z"/><path d="M3 19h18M12 6v2"/>',
