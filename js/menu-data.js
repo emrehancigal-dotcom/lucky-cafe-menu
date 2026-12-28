@@ -24,6 +24,7 @@ window.MENU = {
         { tr: "Cappuccino", en: "Cappuccino", fr: "Cappuccino", ar: "كابتشينو", price: 180 },
         { tr: "Çay", en: "Turkish Tea", fr: "Thé turc", ar: "شاي تركي", price: 35 },
         { tr: "Bitki Çayı", en: "Herbal Tea", fr: "Tisane", ar: "شاي أعشاب", price: 160 },
+        { tr: "Oralet", en: "Oralet (hot fruit drink)", fr: "Oralet (boisson chaude aux fruits)", ar: "أوراليت (مشروب فواكه ساخن)", price: 50 },
         { tr: "Salep", en: "Salep", fr: "Salep", ar: "سحلب", price: 170 },
         { tr: "Sıcak Çikolata", en: "Hot Chocolate", fr: "Chocolat chaud", ar: "شوكولاتة ساخنة", price: 170 },
         { tr: "Cafe Panna Cotta", en: "Cafe Panna Cotta", fr: "Cafe Panna Cotta", ar: "كافيه بانا كوتا", price: 275 },
@@ -80,7 +81,11 @@ window.MENU = {
       items: [
         { tr: "Combo Mix", en: "Combo Mix", fr: "Combo Mix", ar: "كومبو ميكس", price: 395 },
         { tr: "Tavuklu Sezar", en: "Chicken Caesar Salad", fr: "Salade César au poulet", ar: "سلطة سيزر بالدجاج", price: 470 },
-        { tr: "Cajun Chicken Salad", en: "Cajun Chicken Salad", fr: "Salade de poulet cajun", ar: "سلطة دجاج كاجون", price: 470 }
+        { tr: "Cajun Chicken Salad", en: "Cajun Chicken Salad", fr: "Salade de poulet cajun", ar: "سلطة دجاج كاجون", price: 470 },
+        { tr: "Patates Tabağı", en: "French Fries Plate", fr: "Assiette de frites", ar: "طبق بطاطس مقلية", price: 250 },
+        { tr: "Sigara Böreği", en: "Sigara Böreği (crispy cheese rolls)", fr: "Sigara böreği (rouleaux croustillants au fromage)", ar: "سيجارة بوريك (لفائف الجبن المقرمشة)", price: 250 },
+        { tr: "Soğuk Sandwich", en: "Cold Sandwich", fr: "Sandwich froid", ar: "ساندويتش بارد", price: 300 },
+        { tr: "Çerez", en: "Mixed Nuts", fr: "Assortiment de fruits secs", ar: "مكسرات مشكّلة", price: 150 }
       ]
     },
     {
