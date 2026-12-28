@@ -9,7 +9,6 @@ if (Date.now() < Date.parse("2026-12-30T10:00:00+03:00")) {
     "Americano": 150,
     "Latte": 160,
     "Cappuccino": 160,
-    "Çay": 30,
     "Salep": 150,
     "Iced Latte": 190,
     "Iced Americano": 160,
