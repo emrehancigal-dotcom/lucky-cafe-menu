@@ -1,8 +1,8 @@
 /*
-  GEÇİCİ: 30 Aralık 2026 Çarşamba 10:00'a (Türkiye saati) kadar geçerli eski fiyatlar.
+  GEÇİCİ: 31 Aralık 2026 Perşembe 10:00'a (Türkiye saati) kadar geçerli eski fiyatlar.
   O saatten sonra bu dosya hiçbir şey yapmaz ve js/menu-data.js içindeki yeni fiyatlar görünür.
 */
-if (Date.now() < Date.parse("2026-12-30T10:00:00+03:00")) {
+if (Date.now() < Date.parse("2026-12-31T10:00:00+03:00")) {
   const OLD_PRICES = {
     "Türk Kahvesi": 120,
     "Espresso": 120,
