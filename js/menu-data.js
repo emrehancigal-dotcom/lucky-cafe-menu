@@ -154,7 +154,7 @@ window.MENU = {
     {
       id: "muzik", tr: "Müzik", en: "Music", fr: "Musique", ar: "الموسيقى", icon: "music",
       items: [
-        { tr: "Müzik Fix", en: "Music (fixed price)", fr: "Musique (prix fixe)", ar: "موسيقى (سعر ثابت)", price: 300 }
+        { tr: "Müzik Fix", en: "Music (fixed price)", fr: "Musique (prix fixe)", ar: "موسيقى (سعر ثابت)", price: 300, hidden: true }
       ]
     }
   ]
