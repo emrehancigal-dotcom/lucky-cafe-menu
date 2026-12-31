@@ -79,7 +79,7 @@ button,input{font:inherit;color:inherit}
 .item .n{font-size:17px;font-weight:500}
 .item .note{display:block;color:var(--gold);font-size:13px;font-weight:500}
 .item .desc{display:block;max-width:92%;color:var(--mute);font-size:13.5px;font-weight:400;line-height:1.45;margin-top:2px}
-.item .ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 80%;border-radius:12px;margin-bottom:12px}
+.item .ph{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:12px;margin-bottom:12px}
 .item .dots{flex:1;border-bottom:2px dotted rgba(233,185,73,.35);transform:translateY(-5px);min-width:16px}
 .item .p{flex:none;color:var(--gold);font-weight:600;font-size:17px;white-space:nowrap}
 mark{background:rgba(233,185,73,.3);color:inherit;border-radius:3px}

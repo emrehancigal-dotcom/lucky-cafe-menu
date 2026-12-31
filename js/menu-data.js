@@ -111,9 +111,9 @@ window.MENU = {
         { tr: "Hamburger", en: "Hamburger", fr: "Hamburger", ar: "هامبرغر", price: 420 },
         { tr: "Crispy Chicken Burger", en: "Crispy Chicken Burger", fr: "Burger au poulet croustillant", ar: "برغر دجاج مقرمش", price: 370 },
         { tr: "Cheeseburger", en: "Cheeseburger", fr: "Cheeseburger", ar: "تشيز برغر", price: 450 },
-        { tr: "Double Cheeseburger", en: "Double Cheeseburger", fr: "Double cheeseburger", ar: "دبل تشيز برغر", price: 490,
+        { tr: "Double Cheeseburger", en: "Double Cheeseburger", fr: "Double cheeseburger", ar: "دبل تشيز برغر", price: 490, img: "img/urunler/double-cheeseburger.jpg",
           desc: { tr: "140 gr dana burger köftesi, burger peyniri, kırmızı soğan, trüf mayonez sos, kornişon turşu, baharatlı patates tava", en: "140 g beef burger patty, burger cheese, red onion, truffle mayo, pickled gherkins, seasoned fries", fr: "Steak de bœuf de 140 g, fromage à burger, oignon rouge, mayonnaise à la truffe, cornichons, frites épicées", ar: "قرص برغر لحم بقري 140 غ، جبن برغر، بصل أحمر، مايونيز بالكمأة، مخلل خيار صغير، بطاطس مقلية متبّلة" } },
-        { tr: "Trio Mini Burgers", en: "Trio Mini Burgers", fr: "Trio de mini-burgers", ar: "ثلاثة ميني برغر", price: 400,
+        { tr: "Trio Mini Burgers", en: "Trio Mini Burgers", fr: "Trio de mini-burgers", ar: "ثلاثة ميني برغر", price: 400, img: "img/urunler/trio-mini-burgers.jpg",
           desc: { tr: "3 adet 40 gr'lık dana burger köftesi, burger peyniri, karamelize soğan, kornişon turşu, Heinz Classic Burger sos, baharatlı patates tava", en: "Three 40 g beef burger patties, burger cheese, caramelised onion, pickled gherkins, Heinz Classic Burger sauce, seasoned fries", fr: "Trois steaks de bœuf de 40 g, fromage à burger, oignons caramélisés, cornichons, sauce Heinz Classic Burger, frites épicées", ar: "3 أقراص برغر لحم بقري 40 غ، جبن برغر، بصل مكرمل، مخلل خيار صغير، صلصة هاينز كلاسيك برغر، بطاطس مقلية متبّلة" } },
         { tr: "Lucky Burger", en: "Lucky Burger", fr: "Lucky Burger", ar: "لاكي برغر", price: 450 }
       ]
