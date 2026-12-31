@@ -51,6 +51,7 @@
     const sub = c[subLang()] !== c[lang] ? `<p class="sub" lang="${subLang()}">${esc(c[subLang()])}</p>` : "";
     return `<section class="cat"><h2>${icon(c, "ico")}${esc(c[lang] || c.tr)}</h2>${sub}
       <ul class="items">${items.map(it => `<li class="item">
+        ${it.img ? `<img class="ph" src="${esc(it.img)}" alt="" width="640" height="640" loading="lazy">` : ""}
         <div class="row"><span class="n">${hl(it[lang] || it.tr, q)}</span><span class="dots"></span><span class="p">${price(it.price)}</span></div>
         ${it.note ? `<span class="note">${esc(it.note[lang] || it.note.tr)}</span>` : ""}${it.desc ? `<span class="desc">${esc(it.desc[lang] || it.desc.tr)}</span>` : ""}</li>`).join("")}</ul></section>`;
   };
