@@ -110,7 +110,8 @@ window.MENU = {
         { tr: "Hamburger", en: "Hamburger", fr: "Hamburger", ar: "هامبرغر", price: 420 },
         { tr: "Crispy Chicken Burger", en: "Crispy Chicken Burger", fr: "Burger au poulet croustillant", ar: "برغر دجاج مقرمش", price: 370 },
         { tr: "Cheeseburger", en: "Cheeseburger", fr: "Cheeseburger", ar: "تشيز برغر", price: 450 },
-        { tr: "Double Burger", en: "Double Burger", fr: "Double burger", ar: "دبل برغر", price: 490 },
+        { tr: "Double Cheeseburger", en: "Double Cheeseburger", fr: "Double cheeseburger", ar: "دبل تشيز برغر", price: 490 },
+        { tr: "Trio Mini Burgers", en: "Trio Mini Burgers", fr: "Trio de mini-burgers", ar: "ثلاثة ميني برغر", price: 400 },
         { tr: "Lucky Burger", en: "Lucky Burger", fr: "Lucky Burger", ar: "لاكي برغر", price: 450 }
       ]
     },
@@ -148,6 +149,12 @@ window.MENU = {
           note: { tr: "Efsane çift elma, nane, üzüm-nane ve karpuz", en: "The legendary double apple, mint, grape mint and watermelon", fr: "La légendaire double pomme, menthe, raisin-menthe et pastèque", ar: "التفاحتين الشهيرة، نعناع، عنب بالنعناع وبطيخ" } },
         { tr: "Adalya Nargile", en: "Adalya Hookah", fr: "Chicha Adalya", ar: "أرجيلة أداليا", price: 490,
           note: { tr: "Meyveli karışımlar: Love 66 (karpuz, kavun, çarkıfelek, nane), Lady Killer (mango, kavun, çilek, nane)", en: "Fruity blends: Love 66 (watermelon, melon, passion fruit, mint), Lady Killer (mango, melon, strawberry, mint)", fr: "Mélanges fruités : Love 66 (pastèque, melon, fruit de la passion, menthe), Lady Killer (mangue, melon, fraise, menthe)", ar: "خلطات فواكه: لوف 66 (بطيخ، شمام، فاكهة العاطفة، نعناع)، ليدي كيلر (مانجو، شمام، فراولة، نعناع)" } }
+      ]
+    },
+    {
+      id: "muzik", tr: "Müzik", en: "Music", fr: "Musique", ar: "الموسيقى", icon: "music",
+      items: [
+        { tr: "Müzik Fix", en: "Music (fixed price)", fr: "Musique (prix fixe)", ar: "موسيقى (سعر ثابت)", price: 300 }
       ]
     }
   ]
