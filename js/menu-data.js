@@ -180,6 +180,16 @@ window.MENU = {
       ]
     },
     {
+      id: "tatlilar", tr: "Tatlılar", en: "Desserts", fr: "Desserts", ar: "الحلويات", icon: "cake",
+      items: [
+        { tr: "Frambuazlı Cheesecake", en: "Raspberry Cheesecake", fr: "Cheesecake à la framboise", ar: "تشيز كيك بالتوت الأحمر", price: 235 },
+        { tr: "Bella Vista", en: "Bella Vista", fr: "Bella Vista", ar: "بيلا فيستا", price: 235 },
+        { tr: "Tiramisu", en: "Tiramisu", fr: "Tiramisu", ar: "تيراميسو", price: 235 },
+        { tr: "Snickers Mono", en: "Snickers Mono", fr: "Snickers Mono", ar: "سنيكرز مونو", price: 235 },
+        { tr: "Hindistan Cevizli Kalp", en: "Coconut Heart", fr: "Cœur à la noix de coco", ar: "قلب بجوز الهند", price: 235 }
+      ]
+    },
+    {
       id: "nargile", tr: "Nargile", en: "Hookah", fr: "Chicha", ar: "الأرجيلة", icon: "smoke", food: false,
       items: [
         { tr: "Bahreyn Nargile", en: "Bahreyn Hookah", fr: "Chicha Bahreyn", ar: "أرجيلة بحرين", price: 490,

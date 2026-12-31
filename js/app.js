@@ -9,6 +9,7 @@
     burger: '<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18M5 17h14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/>',
     toast: '<path d="M6 20V11a4 4 0 0 1 0-6h12a4 4 0 0 1 0 6v9z"/>',
     pasta: '<path d="M3 13h18a9 9 0 0 1-18 0z"/><path d="M8 13c0-4 2-7 2-9M12 13c0-4 1-6 3-9"/>',
+    cake: '<path d="M4 20V12l13-6a4 4 0 0 1 3 4v10z"/><path d="M4 12h16M4 16h16"/>',
     pizza: '<path d="M12 21 3 6a15 15 0 0 1 18 0z"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="13" r="1.2"/>',
     bike: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-6h3l1 6M9 11h4M14 6h3"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
